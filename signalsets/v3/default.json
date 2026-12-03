@@ -465,22 +465,27 @@
   ]},
 { "hdr": "7E5", "dbg": true, "cmd": {"22": "6050"}, "freq": 1,
   "signals": [
-    {"id": "SMART_EQA_HV_SOC", "path": "Battery", "fmt": { "len": 16, "max": 100, "div": 100, "unit": "percent" }, "name": "HV battery state of charge", "suggestedMetric": "stateOfCharge"}
+    {"id": "SMART_EQA_HV_SOC",   "path": "Battery",    "fmt": { "len": 16, "max": 100,   "div": 100, "unit": "percent" }, "name": "HV battery state of charge", "suggestedMetric": "stateOfCharge"},
+    {"id": "SMART_7E5_6050_RAW", "path": "Electrical", "fmt": { "len": 16, "max": 65535,             "unit": "scalar"  }, "name": "Module 7E5 value 6050, raw"}
   ]},
 { "hdr": "7E5", "dbg": true, "cmd": {"22": "6053"}, "freq": 1,
   "signals": [
-    {"id": "SMART_EQA_HV_A", "path": "Battery", "fmt": { "len": 16, "max": 100,                "div": 10, "sign": true, "unit": "amps" }, "name": "HV battery amperage"},
-    {"id": "SMART_HV_A_V2",  "path": "Battery", "fmt": { "len": 16, "max": 1000, "min": -1000, "div": 10, "sign": true, "unit": "amps" }, "name": "HV battery amperage"}
+    {"id": "SMART_EQA_HV_A",     "path": "Battery",    "fmt": { "len": 16, "max": 100,                 "div": 10, "sign": true, "unit": "amps"   }, "name": "HV battery amperage"},
+    {"id": "SMART_7E5_6053_RAW", "path": "Electrical", "fmt": { "len": 16, "max": 65535,                                        "unit": "scalar" }, "name": "Module 7E5 value 6053, raw"},
+    {"id": "SMART_HV_A_V2",      "path": "Battery",    "fmt": { "len": 16, "max": 1000,  "min": -1000, "div": 10, "sign": true, "unit": "amps"   }, "name": "HV battery amperage"}
   ]},
 { "hdr": "7E5", "dbg": true, "cmd": {"22": "6071"}, "freq": 1,
   "signals": [
-    {"id": "SMART_EQA_CNVRTR_REQ_V", "path": "Battery", "fmt": { "len": 16, "max": 100,  "mul": 250, "div": 10000, "unit": "volts" }, "name": "DC converter requested voltage"},
-    {"id": "SMART_CNVRTR_REQ_V",     "path": "Battery", "fmt": { "len": 16, "max": 1000, "mul": 250, "div": 10000, "unit": "volts" }, "name": "DC converter requested voltage"}
+    {"id": "SMART_EQA_CNVRTR_REQ_V", "path": "Battery",    "fmt": { "len": 16, "max": 100,   "mul": 250, "div": 10000, "unit": "volts"  }, "name": "DC converter requested voltage"},
+    {"id": "SMART_7E5_6071_RAW",     "path": "Electrical", "fmt": { "len": 16, "max": 65535,                           "unit": "scalar" }, "name": "Module 7E5 value 6071, raw"},
+    {"id": "SMART_CNVRTR_REQ_V",     "path": "Battery",    "fmt": { "len": 16, "max": 1000,  "mul": 250, "div": 10000, "unit": "volts"  }, "name": "DC converter requested voltage"}
   ]},
 { "hdr": "7E5", "dbg": true, "cmd": {"22": "6075"}, "freq": 1,
   "signals": [
-    {"id": "SMART_EQA_HV_V", "path": "Battery", "fmt": { "len": 16, "max": 100,  "mul": 25, "div": 1000, "unit": "volts" }, "name": "HV battery voltage"},
-    {"id": "SMART_HV_V_V2",  "path": "Battery", "fmt": { "len": 16, "max": 1000, "mul": 25, "div": 1000, "unit": "volts" }, "name": "HV battery voltage"}
+    {"id": "SMART_EQA_HV_V",     "path": "Battery",    "fmt": { "len": 16, "max": 100,      "mul": 25, "div": 1000, "unit": "volts"  }, "name": "HV battery voltage"},
+    {"id": "SMART_7E5_6075_RAW", "path": "Electrical", "fmt": { "len": 16, "max": 65535,                            "unit": "scalar" }, "name": "Module 7E5 value 6075, raw"},
+    {"id": "SMART_HV_V_V2",      "path": "Battery",    "fmt": { "len": 16, "max": 1000,     "mul": 25, "div": 1000, "unit": "volts"  }, "name": "HV battery voltage"},
+    {"id": "SMART_48V_V",        "path": "Battery",    "fmt": { "len": 16, "max": 1638.375,            "div": 40,   "unit": "volts"  }, "name": "48V system voltage"}
   ]},
 { "hdr": "7E5", "dbg": true, "cmd": {"22": "6502"}, "freq": 1,
   "signals": [
@@ -533,19 +538,19 @@
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "5504"}, "freq": 1,
   "signals": [
-    {"id": "SMART_CLT_PMP_V_M13_5", "path": "Battery", "fmt": { "len": 8, "max": 31.87, "div": 8, "unit": "volts" }, "name": "Coolant pump voltage, M13/5"}
+    {"id": "SMART_CLT_PMP_V_M13_5", "path": "Engine", "fmt": { "len": 8, "max": 31.87, "div": 8, "unit": "volts" }, "name": "Coolant pump voltage, M13/5"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "5506"}, "freq": 1,
   "signals": [
-    {"id": "SMART_CLT_PMP_V_M43_1", "path": "Battery", "fmt": { "len": 8, "max": 31.87, "div": 8, "unit": "volts" }, "name": "Coolant pump voltage, M43/1"}
+    {"id": "SMART_CLT_PMP_V_M43_1", "path": "Engine", "fmt": { "len": 8, "max": 31.87, "div": 8, "unit": "volts" }, "name": "Coolant pump voltage, M43/1"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "550A"}, "freq": 1,
   "signals": [
-    {"id": "SMART_HIGH_V_PTC_HEATER_V_5", "path": "Battery", "fmt": { "len": 16, "max": 1638, "div": 40, "unit": "volts" }, "name": "High voltage PTC heater voltage, N33/5"}
+    {"id": "SMART_HIGH_V_PTC_HEATER_V_5", "path": "Battery", "fmt": { "len": 16, "max": 1638, "div": 40, "unit": "volts" }, "name": "High voltage heater voltage, N33/5"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "550C"}, "freq": 1,
   "signals": [
-    {"id": "SMART_HIGH_V_PTC_HEATER_ST_5", "path": "Engine", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "offon" }, "name": "High voltage PTC heater state, N33/5"}
+    {"id": "SMART_HIGH_V_PTC_HEATER_ST_5", "path": "Engine", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "offon" }, "name": "High voltage heater state, N33/5"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "550F"}, "freq": 1,
   "signals": [
@@ -752,14 +757,18 @@
   ]},
 { "hdr": "7E2", "rax": "7EA", "proto": "15765-4-11bit", "dbg": true, "cmd": {"22": "2001"}, "freq": 0.25,
   "signals": [
-    {"id": "SMART_TIRE_FL_VSS", "path": "Movement", "fmt": {           "len": 16, "max": 1000, "mul": 0.05625,               "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
-    {"id": "SMART_FL_VSS",      "path": "Movement", "fmt": {           "len": 16, "max": 1000, "mul": 562.5,   "div": 10000, "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
-    {"id": "SMART_TIRE_FR_VSS", "path": "Movement", "fmt": {"bix": 16, "len": 16, "max": 1000, "mul": 0.05625,               "unit": "kilometersPerHour" }, "name": "Front right wheel speed"},
-    {"id": "SMART_FR_VSS",      "path": "Movement", "fmt": {"bix": 16, "len": 16, "max": 100,  "mul": 562.5,   "div": 10000, "unit": "kilometersPerHour" }, "name": "Front right wheel speed"},
-    {"id": "SMART_TIRE_RL_VSS", "path": "Movement", "fmt": {"bix": 32, "len": 16, "max": 1000, "mul": 0.05625,               "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"},
-    {"id": "SMART_RL_VSS",      "path": "Movement", "fmt": {"bix": 32, "len": 16, "max": 100,  "mul": 562.5,   "div": 10000, "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"},
-    {"id": "SMART_TIRE_RR_VSS", "path": "Movement", "fmt": {"bix": 48, "len": 16, "max": 1000, "mul": 0.05625,               "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"},
-    {"id": "SMART_RR_VSS",      "path": "Movement", "fmt": {"bix": 48, "len": 16, "max": 100,  "mul": 562.5,   "div": 10000, "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"}
+    {"id": "SMART_TIRE_FL_VSS",      "path": "Movement", "fmt": {           "len": 16, "max": 1000, "mul": 0.05625,                                "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
+    {"id": "SMART_FL_VSS",           "path": "Movement", "fmt": {           "len": 16, "max": 1000, "mul": 562.5,   "div": 10000,                  "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
+    {"id": "SMART_TIRE_FL_VSS_W465", "path": "Movement", "fmt": {           "len": 16, "max": 3686, "mul": 9,       "div": 160,   "nullmax": 3686, "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
+    {"id": "SMART_TIRE_FR_VSS",      "path": "Movement", "fmt": {"bix": 16, "len": 16, "max": 1000, "mul": 0.05625,                                "unit": "kilometersPerHour" }, "name": "Front right wheel speed"},
+    {"id": "SMART_FR_VSS",           "path": "Movement", "fmt": {"bix": 16, "len": 16, "max": 100,  "mul": 562.5,   "div": 10000,                  "unit": "kilometersPerHour" }, "name": "Front right wheel speed"},
+    {"id": "SMART_TIRE_FR_VSS_W465", "path": "Movement", "fmt": {"bix": 16, "len": 16, "max": 3686, "mul": 9,       "div": 160,   "nullmax": 3686, "unit": "kilometersPerHour" }, "name": "Front right wheel speed"},
+    {"id": "SMART_TIRE_RL_VSS",      "path": "Movement", "fmt": {"bix": 32, "len": 16, "max": 1000, "mul": 0.05625,                                "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"},
+    {"id": "SMART_RL_VSS",           "path": "Movement", "fmt": {"bix": 32, "len": 16, "max": 100,  "mul": 562.5,   "div": 10000,                  "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"},
+    {"id": "SMART_TIRE_RL_VSS_W465", "path": "Movement", "fmt": {"bix": 32, "len": 16, "max": 3686, "mul": 9,       "div": 160,   "nullmax": 3686, "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"},
+    {"id": "SMART_TIRE_RR_VSS",      "path": "Movement", "fmt": {"bix": 48, "len": 16, "max": 1000, "mul": 0.05625,                                "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"},
+    {"id": "SMART_RR_VSS",           "path": "Movement", "fmt": {"bix": 48, "len": 16, "max": 100,  "mul": 562.5,   "div": 10000,                  "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"},
+    {"id": "SMART_TIRE_RR_VSS_W465", "path": "Movement", "fmt": {"bix": 48, "len": 16, "max": 3686, "mul": 9,       "div": 160,   "nullmax": 3686, "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"}
   ]},
 { "hdr": "7E2", "rax": "7EA", "proto": "15765-4-11bit", "dbg": true, "cmd": {"22": "2002"}, "freq": 0.25,
   "signals": [
@@ -772,7 +781,8 @@
     {"id": "SMART_MCYL_BREAK",                     "path": "Orientation", "fmt": {"bix": 96,  "len": 16, "max": 501.34, "min": -501.34,                "div": 65.35883831, "sign": true, "unit": "bars"    }, "name": "Master break cylinder pressure"},
     {"id": "SMART_MASTER_BREAK_CYLINDER_PRESSURE", "path": "Engine",      "fmt": {"bix": 96,  "len": 16, "max": 500,    "min": -500,    "mul": 153,    "div": 10000,       "sign": true, "unit": "bars"    }, "name": "Master break cylinder pressure"},
     {"id": "SMART_VACC_BREAK",                     "path": "Orientation", "fmt": {"bix": 144, "len": 16, "max": 32,     "min": -32,                    "div": 1000,        "sign": true, "unit": "bars"    }, "name": "Vaccuum cylinder pressure"},
-    {"id": "SMART_VACUUM_BREAK_PRESSURE",          "path": "Engine",      "fmt": {"bix": 144, "len": 16, "max": 65,                                    "div": 1000,                      "unit": "bars"    }, "name": "Vacuum break pressure"}
+    {"id": "SMART_VACUUM_BREAK_PRESSURE",          "path": "Engine",      "fmt": {"bix": 144, "len": 16, "max": 65,                                    "div": 1000,                      "unit": "bars"    }, "name": "Vacuum break pressure"},
+    {"id": "SMART_BRAKE_VACUUM_P",                 "path": "Control",     "fmt": {"bix": 144, "len": 16, "max": 32.76,  "min": -32.76,                 "div": 1000,        "sign": true, "unit": "bars"    }, "name": "Brake booster vacuum"}
   ]}
 ]
 }
