@@ -372,7 +372,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "016B"}, "freq": 30,
   "signals": [
-    {"id": "SMART_ODO", "path": "Trips", "fmt": {"bix": 288, "len": 16, "max": 131070, "mul": 2, "unit": "kilometers" }, "name": "Odometer"}
+    {"id": "SMART_ODO", "path": "Trips", "fmt": {"bix": 288, "len": 16, "max": 131070, "mul": 2, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "016F"}, "freq": 5,
   "signals": [
@@ -384,7 +384,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2030"}, "freq": 1,
   "signals": [
-    {"id": "SMART_FUEL_TANK_LEVEL", "path": "Fuel", "fmt": { "len": 16, "max": 6549, "mul": 0.099934824, "unit": "liters" }, "name": "Fuel tank level"}
+    {"id": "SMART_FUEL_TANK_LEVEL", "path": "Fuel", "fmt": { "len": 16, "max": 6549, "mul": 0.099934824, "unit": "liters" }, "name": "Fuel tank level", "suggestedMetric": "fuelTankLevel"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2071"}, "freq": 1,
   "signals": [
@@ -482,9 +482,9 @@
   ]},
 { "hdr": "7E5", "dbg": true, "cmd": {"22": "6075"}, "freq": 1,
   "signals": [
-    {"id": "SMART_EQA_HV_V",     "path": "Battery",    "fmt": { "len": 16, "max": 100,      "mul": 25, "div": 1000, "unit": "volts"  }, "name": "HV battery voltage"},
+    {"id": "SMART_EQA_HV_V",     "path": "Battery",    "fmt": { "len": 16, "max": 100,      "mul": 25, "div": 1000, "unit": "volts"  }, "name": "HV battery voltage",         "suggestedMetric": "tractionBatteryVoltage"},
+    {"id": "SMART_HV_V_V2",      "path": "Battery",    "fmt": { "len": 16, "max": 100,      "mul": 25, "div": 1000, "unit": "volts"  }, "name": "HV battery voltage"},
     {"id": "SMART_7E5_6075_RAW", "path": "Electrical", "fmt": { "len": 16, "max": 65535,                            "unit": "scalar" }, "name": "Module 7E5 value 6075, raw"},
-    {"id": "SMART_HV_V_V2",      "path": "Battery",    "fmt": { "len": 16, "max": 1000,     "mul": 25, "div": 1000, "unit": "volts"  }, "name": "HV battery voltage"},
     {"id": "SMART_48V_V",        "path": "Battery",    "fmt": { "len": 16, "max": 1638.375,            "div": 40,   "unit": "volts"  }, "name": "48V system voltage"}
   ]},
 { "hdr": "7E5", "dbg": true, "cmd": {"22": "6502"}, "freq": 1,
@@ -510,7 +510,7 @@
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "2047"}, "freq": 60,
   "signals": [
-    {"id": "SMART_ED_COOLANT_T", "path": "Engine", "fmt": { "len": 16, "max": 8191.875, "div": 8, "unit": "celsius" }, "name": "Coolant temperature"}
+    {"id": "SMART_ED_COOLANT_T", "path": "Engine", "fmt": { "len": 16, "max": 8191.875, "div": 8, "unit": "celsius" }, "name": "Coolant temperature", "suggestedMetric": "engineCoolantTemperature"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "2308"}, "freq": 60,
   "signals": [
@@ -622,11 +622,11 @@
   ]},
 { "hdr": "7E7", "rax": "7EF", "fcm1": true, "dbg": true, "cmd": {"22": "0203"}, "freq": 5,
   "signals": [
-    {"id": "SMART_ED_HV_A", "path": "Battery", "fmt": { "len": 16, "max": 1023.9687, "min": -1024, "div": 32, "sign": true, "unit": "amps" }, "name": "HV battery current"}
+    {"id": "SMART_ED_HV_A", "path": "Battery", "fmt": { "len": 16, "max": 1023.9687, "min": -1024, "div": 32, "sign": true, "unit": "amps" }, "name": "HV battery current", "suggestedMetric": "tractionBatteryCurrent"}
   ]},
 { "hdr": "7E7", "rax": "7EF", "fcm1": true, "dbg": true, "cmd": {"22": "0204"}, "freq": 10,
   "signals": [
-    {"id": "SMART_ED_HV_V", "path": "Battery", "fmt": {"bix": 64, "len": 16, "max": 1023.9843, "div": 64, "unit": "volts" }, "name": "HV battery voltage"}
+    {"id": "SMART_ED_HV_V", "path": "Battery", "fmt": {"bix": 64, "len": 16, "max": 1023.9843, "div": 64, "unit": "volts" }, "name": "HV battery voltage", "suggestedMetric": "tractionBatteryVoltage"}
   ]},
 { "hdr": "7E7", "rax": "7EF", "fcm1": true, "dbg": true, "cmd": {"22": "0207"}, "freq": 60,
   "signals": [
