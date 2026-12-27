@@ -112,6 +112,10 @@
   "signals": [
     {"id": "SMART_SVC_DAYS", "path": "Details", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Days to next service"}
   ]},
+{ "hdr": "743", "rax": "763", "dbg": true, "cmd": {"22": "0207"}, "freq": 30,
+  "signals": [
+    {"id": "SMART_ODO", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
+  ]},
 { "hdr": "743", "rax": "763", "dbg": true, "cmd": {"22": "200C"}, "freq": 20,
   "signals": [
     {"id": "SMART_AAT", "path": "Climate", "fmt": {"bix": 16, "len": 16, "max": 6513.5, "min": -40, "div": 10, "add": -40, "unit": "celsius" }, "name": "Outside temperature"}
@@ -372,11 +376,23 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "016B"}, "freq": 30,
   "signals": [
-    {"id": "SMART_ODO", "path": "Trips", "fmt": {"bix": 288, "len": 16, "max": 131070, "mul": 2, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
+    {"id": "SMART_ODO_V2", "path": "Trips", "fmt": {"bix": 288, "len": 16, "max": 131070, "mul": 2, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "016F"}, "freq": 5,
   "signals": [
     {"id": "SMART_FUEL_T", "path": "Fuel", "fmt": {"bix": 128, "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273, "unit": "celsius" }, "name": "Fuel temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0444"}, "freq": 1,
+  "signals": [
+    {"id": "SMART_DPF_LOAD", "path": "Emissions", "fmt": { "len": 16, "max": 9362, "div": 7, "unit": "percent" }, "name": "Particulate filter fill level"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "140C"}, "freq": 0.25,
+  "signals": [
+    {"id": "SMART_GEAR_140C", "path": "Transmission", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Transmission gear, raw code"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1414"}, "freq": 1,
+  "signals": [
+    {"id": "SMART_FLI_1414", "path": "Fuel", "fmt": { "len": 8, "max": 255, "unit": "liters" }, "name": "Fuel tank level", "suggestedMetric": "fuelTankLevel"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2017"}, "freq": 5,
   "signals": [
@@ -393,6 +409,90 @@
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2095"}, "freq": 5,
   "signals": [
     {"id": "SMART_EOT", "path": "Engine", "fmt": { "len": 8, "max": 290, "min": -54, "mul": 27, "div": 20, "add": -54, "unit": "fahrenheit" }, "name": "Engine oil temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2529"}, "freq": 3600,
+  "signals": [
+    {"id": "SMART_DPF_REGEN_CNT", "path": "Emissions", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Particulate filter regeneration count"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2961"}, "freq": 5,
+  "signals": [
+    {"id": "SMART_EGT_PRE_CAT", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before catalyst"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2984"}, "freq": 5,
+  "signals": [
+    {"id": "SMART_EGT_PRE_SCR", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before SCR catalyst"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2BB8"}, "freq": 1,
+  "signals": [
+    {"id": "SMART_FUEL_PUMP_DUTY", "path": "Fuel", "fmt": { "len": 8, "max": 100, "div": 2, "nullmax": 100.5, "unit": "percent" }, "name": "Fuel pump duty cycle"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8000"}, "freq": 1,
+  "signals": [
+    {"id": "SMART_EXH_P_8000", "path": "Emissions", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Exhaust pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8008"}, "freq": 30,
+  "signals": [
+    {"id": "SMART_BARO", "path": "Climate", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Barometric pressure", "suggestedMetric": "barometricPressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8010"}, "freq": 1,
+  "signals": [
+    {"id": "SMART_BOOST_P_ABS", "path": "Engine", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Absolute boost pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8018"}, "freq": 1,
+  "signals": [
+    {"id": "SMART_DPF_DP", "path": "Emissions", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Particulate filter differential pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8020"}, "freq": 5,
+  "signals": [
+    {"id": "SMART_EGT_PRE_DPF", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before particulate filter"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8022"}, "freq": 5,
+  "signals": [
+    {"id": "SMART_CHG_AIR_T", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Charge air temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8028"}, "freq": 5,
+  "signals": [
+    {"id": "SMART_AAT_V2", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Ambient air temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8030"}, "freq": 5,
+  "signals": [
+    {"id": "SMART_CHG_AIR_T_V2", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Charge air temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8032"}, "freq": 5,
+  "signals": [
+    {"id": "SMART_EOT_8032", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8039"}, "freq": 5,
+  "signals": [
+    {"id": "SMART_EOT_8039", "path": "Engine", "fmt": { "len": 8, "max": 290, "min": -54, "mul": 27, "div": 20, "add": -54, "unit": "fahrenheit" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "803A"}, "freq": 5,
+  "signals": [
+    {"id": "SMART_RADIATOR_T_803A", "path": "Engine", "fmt": { "len": 16, "max": 30719, "mul": 15, "div": 32, "unit": "celsius" }, "name": "Radiator temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8060"}, "freq": 5,
+  "signals": [
+    {"id": "SMART_FUEL_T_8060", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Fuel temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8070"}, "freq": 1,
+  "signals": [
+    {"id": "SMART_FUEL_RAIL_P_8070", "path": "Fuel", "fmt": { "len": 16, "max": 655350, "mul": 10, "unit": "kilopascal" }, "name": "Fuel rail pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8090"}, "freq": 1,
+  "signals": [
+    {"id": "SMART_FLI_8090", "path": "Fuel", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "liters" }, "name": "Fuel tank level", "suggestedMetric": "fuelTankLevel"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "80B4"}, "freq": 1,
+  "signals": [
+    {"id": "SMART_FUEL_RAIL_P_80B4", "path": "Fuel", "fmt": { "len": 16, "max": 32767, "div": 2, "unit": "kilopascal" }, "name": "Fuel rail pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8E2C"}, "freq": 5,
+  "signals": [
+    {"id": "SMART_EGT_PRE_TURBO", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before turbocharger"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "AC2E"}, "freq": 30,
+  "signals": [
+    {"id": "SMART_BARO_V2", "path": "Climate", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Barometric pressure", "suggestedMetric": "barometricPressure"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"21": "30"}, "freq": 5,
   "signals": [
@@ -738,6 +838,14 @@
   "signals": [
     {"id": "SMART_ED_ISO",      "path": "Battery", "fmt": {           "len": 16, "max": 65534, "nullmax": 65534, "unit": "kiloohms" }, "name": "HV isolation resistance"},
     {"id": "SMART_ED_DC_FAULT", "path": "Battery", "fmt": {"bix": 16, "len": 8,  "max": 255,                     "unit": "scalar"   }, "name": "HV DC fault code"}
+  ]},
+{ "hdr": "7E7", "rax": "7EF", "fcm1": true, "dbg": true, "cmd": {"22": "0305"}, "freq": 3600,
+  "signals": [
+    {"id": "SMART_ED_CAP", "path": "Battery", "fmt": { "len": 16, "max": 91.01, "min": -91.02, "div": 360, "sign": true, "unit": "ampereHours" }, "name": "Battery capacity"}
+  ]},
+{ "hdr": "7E7", "rax": "7EF", "fcm1": true, "dbg": true, "cmd": {"22": "0309"}, "freq": 3600,
+  "signals": [
+    {"id": "SMART_ED_CAP_LOSS", "path": "Battery", "fmt": { "len": 16, "max": 32.76, "min": -32.76, "div": 1000, "sign": true, "unit": "percent" }, "name": "Battery capacity loss"}
   ]},
 { "hdr": "7E7", "rax": "7EF", "fcm1": true, "dbg": true, "cmd": {"22": "030B"}, "freq": 600,
   "signals": [
